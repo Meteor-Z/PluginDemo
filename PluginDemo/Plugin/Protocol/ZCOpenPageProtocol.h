@@ -5,6 +5,14 @@
 //  Created by 刘泽辰 on 2026/12/13.
 //
 
+/**
+
+ 这是一个协议，外部的人可以依赖这个协议，进行实现，
+ 调用方通过协议获取到对应的实现类，即可
+ 
+ 
+ */
+
 #import <UIKit/UIKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
