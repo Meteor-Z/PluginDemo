@@ -25,4 +25,5 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)openPage:(dispatch_block_t)complectionBlock;
 
 
+@end
 NS_ASSUME_NONNULL_END

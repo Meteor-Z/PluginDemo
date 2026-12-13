@@ -6,6 +6,12 @@
 //
 
 #import "ZCPluginManager.h"
+#import "dlfcn.h"
+#import "mach-o/getsect.h"
+#import "../ZCPluginDefinition.h"
+
+
+static ZCPluginManager *_zcPluginManager;
 
 @interface ZCPluginManager ()
 
@@ -19,7 +25,7 @@
 - (instancetype)init {
     self = [super init];
     if (self) {
-        _impClassArrary = [NSArray array];
+        [self loadDefaultPlugins];
     }
     return self;
 }
@@ -52,6 +58,45 @@
         }
     }
     return plugin;
+}
+- (void)addPlugin:(NSObject *)plguinImpClass {
+    if (!plguinImpClass) {
+        return;
+    }
+    NSMutableArray *array = [self.impClassArrary mutableCopy];
+    [array addObject:plguinImpClass];
+}
+
+- (void)loadDefaultPlugins {
+    Dl_info info;
+    dladdr(&_zcPluginManager, &info);
+    
+#ifdef __LP64__
+    uint64_t addr = 0;
+    const uint64_t mach_header = (uint64_t)info.dli_fbase;
+    const struct section_64 *section = getsectbynamefromheader_64((void *)mach_header, "__DATA", "ZC_Plgin");
+#else
+    // 这个是64的，后续再适配一下
+    uint64_t addr = 0;
+    const uint64_t mach_header = (uint64_t)info.dli_fbase;
+    const struct section_64 *section = getsectbynamefromheader_64((void *)mach_header, "__DATA", "ZC_Plgin");
+#endif
+    
+    if (section == NULL) {
+        return;
+    }
+    
+    for (addr = section->offset; addr < section->offset + section->size; addr += sizeof(ZCPlguinMeta)) {
+        ZCPlguinMeta *pluginMeta = (ZCPlguinMeta *)(mach_header + addr);
+        if (pluginMeta) {
+            NSString *className = [NSString stringWithUTF8String:pluginMeta->className];
+            Class clas = NSClassFromString(className);
+            id plguin = [[clas alloc] init];
+            if (plguin) {
+                [self addPlugin:plguin];
+            }
+        }
+    }
 }
 
 

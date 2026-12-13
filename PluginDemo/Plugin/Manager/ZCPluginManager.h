@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(instancetype)sharedManager;
 
+
 // 根据协议获取到对应的实现类
 + (NSObject *)pluginForProtocol:(Protocol *)protocol;
 
