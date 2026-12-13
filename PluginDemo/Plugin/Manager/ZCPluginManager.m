@@ -25,6 +25,7 @@ static ZCPluginManager *_zcPluginManager;
 - (instancetype)init {
     self = [super init];
     if (self) {
+        self.impClassArrary = [NSArray array];
         [self loadDefaultPlugins];
     }
     return self;
@@ -65,6 +66,8 @@ static ZCPluginManager *_zcPluginManager;
     }
     NSMutableArray *array = [self.impClassArrary mutableCopy];
     [array addObject:plguinImpClass];
+    
+    self.impClassArrary = [array copy];
 }
 
 - (void)loadDefaultPlugins {

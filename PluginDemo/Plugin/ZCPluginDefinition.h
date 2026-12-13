@@ -12,4 +12,4 @@ typedef struct {
 // 将类名写入 Mach-O 自定义 Section。这里不会创建插件实例。
 #define ZC_EXPORT_PLUGIN(pluginClass) \
     __attribute__((used, section("__DATA,ZC_Plgin"))) \
-    static const ZCPlguinMeta demo_exported_##pluginClass = {#pluginClass};
+static const ZCPlguinMeta demo_exported_##pluginClass##_= {#pluginClass};

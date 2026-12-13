@@ -6,6 +6,8 @@
 //
 
 #import "AppDelegate.h"
+#import "Plugin/Manager/ZCPluginManager.h"
+#import "Plugin/Protocol/ZCOpenPageProtocol.h"
 
 @interface AppDelegate ()
 
@@ -16,6 +18,14 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
+    
+    id<ZCOpenPageProtocol> openPagePlugin = [ZCPluginManager pluginForProtocol:@protocol(ZCOpenPageProtocol)];
+    if (openPagePlugin) {
+        [openPagePlugin openPage:^{
+            NSLog(@"哈哈");
+        }];
+    }
+    
     return YES;
 }
 
